@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { Flash } from "./features/flash/Flash";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -14,7 +14,7 @@ const STORAGE = {
 type Role = "camera" | "lamp";
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => localStorage.getItem(STORAGE.room) ?? "default");
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [role, setRole] = useState<Role>(() => {
     const v = localStorage.getItem(STORAGE.role);
     return v === "camera" || v === "lamp" ? v : "lamp";
